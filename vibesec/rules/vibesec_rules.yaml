@@ -1,0 +1,460 @@
+# VibeSec Engine — Universal Multi-Language Security & AI Guardrail Rulepack
+# Covers: AI/LLM Security (Prompt injection, agent shell exec, eval),
+#         Python (FastAPI, Flask, Django, CORS),
+#         JavaScript/TypeScript (Next.js, Node.js, Express, AI SDKs),
+#         Database & ORM (Supabase RLS, Prisma),
+#         Go (SQL injection, command exec),
+#         Java (Spring Boot auth, JPQL injection),
+#         Ruby on Rails (Controller auth, SQL interpolation),
+#         PHP (Laravel raw SQL).
+
+rules:
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 1. AI & LLM SECURITY (OWASP Top 10 for LLM Applications)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: ai-prompt-injection-fstring-python
+    message: >
+      Raw f-string or string concatenation used to construct an LLM system/user
+      prompt with variable '${USER_INPUT}'. This allows direct prompt injection attacks.
+      Use structured prompt templates or separate system/user message dictionaries.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-20
+      owasp: LLM01:2025-Prompt-Injection
+      references:
+        - https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $CLIENT.chat.completions.create(..., messages=[..., {"role": "system", "content": f"...{$USER_INPUT}..."}, ...], ...)
+          - pattern: |
+              litellm.completion(..., messages=[..., {"role": "system", "content": f"...{$USER_INPUT}..."}, ...], ...)
+          - pattern: |
+              litellm.acompletion(..., messages=[..., {"role": "system", "content": f"...{$USER_INPUT}..."}, ...], ...)
+
+  - id: ai-prompt-injection-template-literal-js
+    message: >
+      Template literal used to construct an LLM system message with '${VAR}'.
+      Directly concatenating untrusted user input into system instructions enables prompt injection.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-20
+      owasp: LLM01:2025-Prompt-Injection
+    patterns:
+      - pattern: |
+          { role: "system", content: `...${$VAR}...` }
+
+  - id: ai-agent-dangerous-shell-exec-python
+    message: >
+      AI Agent tool or function executes arbitrary shell command via '${EXEC}'.
+      Granting LLMs unconstrained shell execution allows remote code execution (RCE)
+      if prompt injection occurs.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-78
+      owasp: LLM02:2025-Insecure-Output-Handling
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run($CMD, shell=True, ...)
+          - pattern: subprocess.Popen($CMD, shell=True, ...)
+          - pattern: os.system($CMD)
+
+  - id: ai-unchecked-output-eval-python
+    message: >
+      Evaluating LLM or external response using 'eval()' or 'exec()'.
+      LLM responses are non-deterministic and untrusted; executing them directly
+      leads to arbitrary code execution. Parse outputs with Pydantic or structured JSON.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-95
+      owasp: LLM02:2025-Insecure-Output-Handling
+    patterns:
+      - pattern-either:
+          - pattern: eval($RESP)
+          - pattern: exec($RESP)
+
+  - id: ai-dangerous-pickle-loads-python
+    message: >
+      Deserializing data using 'pickle.loads()'. Insecure deserialization can lead
+      to arbitrary remote code execution. Use JSON, Protocol Buffers, or Safetensors.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-502
+      owasp: A08:2021
+    pattern: pickle.loads(...)
+
+  - id: ai-route-missing-rate-limit-openai
+    message: >
+      API route imports OpenAI SDK but does not use a rate-limiting middleware.
+      AI endpoints without rate limiting can be abused to drain API credits.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-770
+      owasp: A05:2021
+    patterns:
+      - pattern: |
+          import $X from "openai"
+          ...
+          export default async function handler($REQ, $RES) { ... }
+      - pattern-not: |
+          import $X from "openai"
+          ...
+          rateLimit(...)
+          ...
+          export default async function handler($REQ, $RES) { ... }
+
+  - id: ai-route-missing-rate-limit-anthropic
+    message: >
+      API route imports Anthropic SDK but no rate-limiting middleware detected.
+      AI endpoints without rate limiting can be abused.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-770
+      owasp: A05:2021
+    patterns:
+      - pattern: |
+          import $X from "@anthropic-ai/sdk"
+          ...
+          export default async function handler($REQ, $RES) { ... }
+      - pattern-not: |
+          import $X from "@anthropic-ai/sdk"
+          ...
+          rateLimit(...)
+          ...
+          export default async function handler($REQ, $RES) { ... }
+
+  - id: ai-route-missing-rate-limit-vercel-ai
+    message: >
+      API route uses Vercel AI SDK ('ai') but no rate-limiting middleware detected.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-770
+      owasp: A05:2021
+    patterns:
+      - pattern: |
+          import { $FUNC } from "ai"
+          ...
+          export async function POST($REQ) { ... }
+      - pattern-not: |
+          import { $FUNC } from "ai"
+          ...
+          rateLimit(...)
+          ...
+          export async function POST($REQ) { ... }
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 2. NEXT.JS & SUPABASE / PRISMA
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: nextjs-server-action-missing-auth
+    message: >
+      'use server' exported function '${FUNC}' does not call any auth/session
+      guard (getServerSession, auth(), getSession, currentUser, verifyToken, requireAuth).
+      Unauthenticated callers can invoke server-side logic directly.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-862
+      owasp: A01:2021
+    patterns:
+      - pattern: |
+          "use server"
+          ...
+          export async function $FUNC(...) {
+            ...
+          }
+      - pattern-not: |
+          "use server"
+          ...
+          export async function $FUNC(...) {
+            ...
+            getServerSession(...)
+            ...
+          }
+      - pattern-not: |
+          "use server"
+          ...
+          export async function $FUNC(...) {
+            ...
+            auth(...)
+            ...
+          }
+      - pattern-not: |
+          "use server"
+          ...
+          export async function $FUNC(...) {
+            ...
+            getSession(...)
+            ...
+          }
+      - pattern-not: |
+          "use server"
+          ...
+          export async function $FUNC(...) {
+            ...
+            currentUser(...)
+            ...
+          }
+
+  - id: js-ts-sql-injection-template-literal
+    message: >
+      Raw SQL query constructed via template literal interpolation with '${VAR}'.
+      Directly interpolating user input into database queries (e.g. Sequelize, Knex, or pg) allows SQL injection.
+      Use parameterized queries or ORM query builders.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`...${$VAR}...`, ...)
+          - pattern: $DB.raw(`...${$VAR}...`, ...)
+          - pattern: $DB.execute(`...${$VAR}...`, ...)
+
+  - id: node-command-injection-child-process
+    message: >
+      Arbitrary command execution via 'child_process.exec(...)'.
+      Executing unsanitized shell commands leads to Remote Code Execution (RCE).
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      cwe: CWE-78
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($CMD, ...)
+          - pattern: child_process.execSync($CMD, ...)
+          - pattern: exec($CMD + $ARG, ...)
+          - pattern: exec(`...${$ARG}...`, ...)
+
+  - id: supabase-missing-rls
+    message: >
+      SQL migration creates table '${TABLE}' but does not enable Row Level
+      Security (ENABLE ROW LEVEL SECURITY). Supabase tables without RLS allow
+      any authenticated user to read/write all rows.
+    severity: ERROR
+    languages: [generic]
+    metadata:
+      category: security
+      cwe: CWE-284
+      owasp: A01:2021
+    patterns:
+      - pattern: CREATE TABLE $TABLE (...);
+      - pattern-not-inside: |
+          CREATE TABLE $TABLE (...);
+          ...
+          ALTER TABLE $TABLE ENABLE ROW LEVEL SECURITY;
+
+  - id: prisma-model-likely-missing-rls
+    message: >
+      Prisma model '${MODEL}' found in schema but no corresponding
+      ENABLE ROW LEVEL SECURITY directive detected nearby.
+    severity: WARNING
+    languages: [generic]
+    metadata:
+      category: security
+      cwe: CWE-284
+      owasp: A01:2021
+    pattern: "model $MODEL {"
+    paths:
+      include:
+        - "*.prisma"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 3. PYTHON (FastAPI, Flask, Django, Insecure CORS)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: fastapi-route-missing-security-depends
+    message: >
+      FastAPI route handler '${FUNC}' has no security dependency (Depends).
+      Routes modifying state without auth dependencies may be publicly accessible.
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-862
+      owasp: A01:2021
+    patterns:
+      - pattern: |
+          @$ROUTER.$METHOD($PATH)
+          async def $FUNC($ARGS):
+              ...
+      - pattern-not: |
+          @$ROUTER.$METHOD($PATH)
+          async def $FUNC(..., $X: $Y = Depends(...), ...):
+              ...
+      - pattern-not: |
+          @$ROUTER.$METHOD($PATH)
+          async def $FUNC($X = Depends(...)):
+              ...
+
+  - id: python-insecure-cors-wildcard
+    message: >
+      CORSMiddleware configured with 'allow_origins=["*"]' and 'allow_credentials=True'.
+      This violates the CORS specification and exposes authenticated sessions to CSRF-style attacks.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-346
+      owasp: A01:2021
+    pattern: |
+      $APP.add_middleware(
+          CORSMiddleware,
+          allow_origins=["*"],
+          allow_credentials=True,
+          ...
+      )
+
+  - id: django-raw-sql-fstring
+    message: >
+      Raw SQL query constructed via f-string interpolation '${QUERY}'.
+      Always use parameterized queries (e.g. cursor.execute(sql, [param])) to prevent SQL injection.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute(f"...")
+          - pattern: $MODEL.objects.raw(f"...")
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 4. GO (Golang: SQL Injection, Command Execution)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: go-sql-injection-sprintf
+    message: >
+      SQL query constructed using 'fmt.Sprintf(...)'.
+      Use parameterized queries ('db.Query(query, args...)') to prevent SQL injection.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: $DB.Query(fmt.Sprintf($FMT, ...))
+          - pattern: $DB.QueryRow(fmt.Sprintf($FMT, ...))
+          - pattern: $DB.Exec(fmt.Sprintf($FMT, ...))
+
+  - id: go-command-injection
+    message: >
+      Command execution using 'exec.Command("sh", "-c", ...)'.
+      Passing unsanitized strings to a shell allows command injection.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      cwe: CWE-78
+      owasp: A03:2021
+    patterns:
+      - pattern: exec.Command("sh", "-c", ...)
+      - pattern: exec.Command("bash", "-c", ...)
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 5. JAVA (Spring Boot Auth & JPQL Injection)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: java-jpql-sql-injection
+    message: >
+      JPQL/HQL query constructed via string concatenation with '${VAR}'.
+      Use parameterized queries (e.g., query.setParameter(...)) to prevent SQL injection.
+    severity: ERROR
+    languages: [java]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: $EM.createQuery("..." + $VAR, ...)
+          - pattern: $EM.createNativeQuery("..." + $VAR, ...)
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 6. RUBY ON RAILS (Controller Auth & SQL Injection)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: rails-controller-missing-auth
+    message: >
+      Rails controller '${CTRL}' does not call 'before_action :authenticate_user!' (Devise) or equivalent.
+    severity: WARNING
+    languages: [ruby]
+    metadata:
+      category: security
+      cwe: CWE-862
+      owasp: A01:2021
+    patterns:
+      - pattern: |
+          class $CTRL < ApplicationController
+            ...
+          end
+      - pattern-not: |
+          class $CTRL < ApplicationController
+            before_action :authenticate_user!
+            ...
+          end
+      - pattern-not: |
+          class $CTRL < ApplicationController
+            before_action :require_login
+            ...
+          end
+
+  - id: rails-sql-injection-interpolation
+    message: >
+      Raw SQL string interpolation in ActiveRecord '${METHOD}'.
+      Use parameterized hash conditions (e.g. where(name: val)) to prevent SQL injection.
+    severity: ERROR
+    languages: [ruby]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-regex: '\.(where|find_by_sql)\s*\(\s*".*#\{'
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 7. PHP / LARAVEL (Raw SQL Injection)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: php-laravel-raw-sql-injection
+    message: >
+      Raw SQL statement with variable interpolation in Laravel '${FUNC}'.
+      Use parameter bindings (e.g., DB::select('select * from users where id = ?', [$id])).
+    severity: ERROR
+    languages: [php]
+    metadata:
+      category: security
+      cwe: CWE-89
+      owasp: A03:2021
+    patterns:
+      - pattern-either:
+          - pattern: DB::select("... {$VAR} ...")
+          - pattern: DB::statement("... {$VAR} ...")
+          - pattern: DB::raw("... {$VAR} ...")
+

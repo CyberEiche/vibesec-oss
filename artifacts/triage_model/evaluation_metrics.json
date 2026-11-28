@@ -1,0 +1,532 @@
+{
+  "model_architecture": "BertModel",
+  "num_hidden_layers": 6,
+  "hidden_size": 384,
+  "num_parameters": 22713986,
+  "unquantized_model_size_mb": 86.66,
+  "estimated_int8_size_mb": 22.14,
+  "int8_constraint_satisfied": true,
+  "training_duration_seconds": 181.89,
+  "hyperparameters": {
+    "epochs": 5,
+    "batch_size": 16,
+    "learning_rate": 4e-05,
+    "max_length": 256,
+    "fn_penalty": 1.5,
+    "seed": 42
+  },
+  "evaluation_metrics": {
+    "accuracy": 0.9917,
+    "precision": 1.0,
+    "recall": 0.9833,
+    "f1": 0.9916,
+    "critical_high_recall": 0.9897,
+    "expected_calibration_error": 0.0071,
+    "confusion_matrix": {
+      "tp": 118,
+      "fp": 0,
+      "tn": 120,
+      "fn": 2
+    },
+    "per_cwe": {
+      "CWE-22": {
+        "samples": 48,
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "accuracy": 0.9583,
+        "confusion_matrix": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 24,
+          "fn": 2
+        }
+      },
+      "CWE-78": {
+        "samples": 48,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "tp": 24,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0
+        }
+      },
+      "CWE-79": {
+        "samples": 48,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "tp": 24,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0
+        }
+      },
+      "CWE-798": {
+        "samples": 48,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "tp": 24,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0
+        }
+      },
+      "CWE-89": {
+        "samples": 48,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "confusion_matrix": {
+          "tp": 24,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0
+        }
+      }
+    },
+    "eval_sample_count": 240
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7941,
+      "eval_metrics": {
+        "accuracy": 0.6542,
+        "precision": 0.6011,
+        "recall": 0.9167,
+        "f1": 0.7261,
+        "critical_high_recall": 0.9485,
+        "expected_calibration_error": 0.1822,
+        "confusion_matrix": {
+          "tp": 110,
+          "fp": 73,
+          "tn": 47,
+          "fn": 10
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 0.5833,
+            "f1": 0.7368,
+            "accuracy": 0.7917,
+            "confusion_matrix": {
+              "tp": 14,
+              "fp": 0,
+              "tn": 24,
+              "fn": 10
+            }
+          },
+          "CWE-78": {
+            "samples": 48,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "accuracy": 0.5,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 24,
+              "tn": 0,
+              "fn": 0
+            }
+          },
+          "CWE-79": {
+            "samples": 48,
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9796,
+            "accuracy": 0.9792,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 1,
+              "tn": 23,
+              "fn": 0
+            }
+          },
+          "CWE-798": {
+            "samples": 48,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "accuracy": 0.5,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 24,
+              "tn": 0,
+              "fn": 0
+            }
+          },
+          "CWE-89": {
+            "samples": 48,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "accuracy": 0.5,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 24,
+              "tn": 0,
+              "fn": 0
+            }
+          }
+        },
+        "eval_sample_count": 240
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4659,
+      "eval_metrics": {
+        "accuracy": 0.9958,
+        "precision": 1.0,
+        "recall": 0.9917,
+        "f1": 0.9958,
+        "critical_high_recall": 0.9897,
+        "expected_calibration_error": 0.0789,
+        "confusion_matrix": {
+          "tp": 119,
+          "fp": 0,
+          "tn": 120,
+          "fn": 1
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 0.9583,
+            "f1": 0.9787,
+            "accuracy": 0.9792,
+            "confusion_matrix": {
+              "tp": 23,
+              "fp": 0,
+              "tn": 24,
+              "fn": 1
+            }
+          },
+          "CWE-78": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-79": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-798": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-89": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          }
+        },
+        "eval_sample_count": 240
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1495,
+      "eval_metrics": {
+        "accuracy": 0.9833,
+        "precision": 1.0,
+        "recall": 0.9667,
+        "f1": 0.9831,
+        "critical_high_recall": 0.9794,
+        "expected_calibration_error": 0.0152,
+        "confusion_matrix": {
+          "tp": 116,
+          "fp": 0,
+          "tn": 120,
+          "fn": 4
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091,
+            "accuracy": 0.9167,
+            "confusion_matrix": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 24,
+              "fn": 4
+            }
+          },
+          "CWE-78": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-79": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-798": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-89": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          }
+        },
+        "eval_sample_count": 240
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0183,
+      "eval_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "critical_high_recall": 1.0,
+        "expected_calibration_error": 0.0075,
+        "confusion_matrix": {
+          "tp": 120,
+          "fp": 0,
+          "tn": 120,
+          "fn": 0
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-78": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-79": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-798": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-89": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          }
+        },
+        "eval_sample_count": 240
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0102,
+      "eval_metrics": {
+        "accuracy": 0.9917,
+        "precision": 1.0,
+        "recall": 0.9833,
+        "f1": 0.9916,
+        "critical_high_recall": 0.9897,
+        "expected_calibration_error": 0.0071,
+        "confusion_matrix": {
+          "tp": 118,
+          "fp": 0,
+          "tn": 120,
+          "fn": 2
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "accuracy": 0.9583,
+            "confusion_matrix": {
+              "tp": 22,
+              "fp": 0,
+              "tn": 24,
+              "fn": 2
+            }
+          },
+          "CWE-78": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-79": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-798": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          },
+          "CWE-89": {
+            "samples": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "confusion_matrix": {
+              "tp": 24,
+              "fp": 0,
+              "tn": 24,
+              "fn": 0
+            }
+          }
+        },
+        "eval_sample_count": 240
+      }
+    }
+  ]
+}

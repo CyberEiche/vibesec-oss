@@ -1,0 +1,64 @@
+name: "CyberEiche VibeSec Fast-PR & Multi-Tenant Audit Gate"
+
+# Claracare Drop-in Pre-Merge Gate:
+# Runs in < 30 seconds ahead of heavy monolithic scans (SonarQube / CodeRabbit)
+# Blocks unscoped database queries, RLS migration leaks, and diff-scoped vulnerabilities.
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast-security-gate:
+    name: "Fast PR & Multi-Tenant Isolation Gate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: "Checkout Code Repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Full history required for diff-scoping
+
+      - name: "Set up Python Environment"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "Install CyberEiche VibeSec"
+        run: |
+          pip install --upgrade pip
+          pip install cybereiche-vibesec || pip install .
+
+      - name: "Step 1: Multi-Tenant Database & RLS Policy Linter"
+        run: |
+          echo "Auditing database migrations and ORM queries for tenant isolation..."
+          vibesec db-lint . --fail
+
+      - name: "Step 2: Fast Diff-Scoped Security & Secret Audit"
+        run: |
+          echo "Executing diff-scoped scan against base branch..."
+          BASE_REF="origin/${{ github.base_ref || 'main' }}"
+          vibesec scan . \
+            --diff-base "$BASE_REF" \
+            --severity HIGH \
+            --sarif vibesec-pr.sarif
+
+      - name: "Step 3: Large PR Topological Batching Check (>150 Files)"
+        if: always()
+        run: |
+          BASE_REF="origin/${{ github.base_ref || 'main' }}"
+          vibesec pr-plan . --diff-base "$BASE_REF" --max-batch-size 50
+
+      - name: "Publish SARIF to GitHub Code Scanning"
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: vibesec-pr.sarif
+          category: "CyberEiche-VibeSec"

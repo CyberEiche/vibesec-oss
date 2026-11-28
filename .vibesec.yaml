@@ -1,0 +1,57 @@
+# VibeSec Configuration Schema (.vibesec.yaml)
+# Documentation: https://github.com/cybereiche/vibesec
+version: 1
+
+settings:
+  # Minimum severity to trigger exit code 1: LOW | MEDIUM | HIGH | CRITICAL
+  severity_threshold: "HIGH"
+  fail_on_findings: true
+  max_parallel_jobs: 4
+
+scanners:
+  # Static Application Security Testing (Semgrep + Custom AI Rules)
+  sast:
+    enabled: true
+    rulepack: "default" # "default" includes AI/LLM safety, OWASP Top 10, and web rules
+    custom_rules_dir: null
+
+  # High-Entropy Credential & API Key Detection (Gitleaks + Yelp detect-secrets)
+  secrets:
+    enabled: true
+    scan_git_history: false # set true to scan full git commit history
+
+  # Software Composition Analysis (Google OSV Universal Lockfile Scanner)
+  # Scans: Python, JavaScript/TypeScript, Go, Rust, Java, PHP, Ruby, .NET
+  sca:
+    enabled: true
+    fail_on_unfixed_vulns: false
+
+ignore:
+  paths:
+    - "tests/**"
+    - "docs/**"
+    - "node_modules/**"
+    - ".venv/**"
+    - "venv/**"
+    - "dist/**"
+    - "build/**"
+    - ".git/**"
+    - "artifacts/**"
+    - "scripts/**"
+    - "benchmarks/**"
+    - ".benchmarks/**"
+  rules: []
+  fingerprints: []
+
+reporters:
+  console:
+    enabled: true
+    format: "rich" # rich | simple | json
+  github_annotations:
+    enabled: true # emits ::error:: workflow commands in GitHub Actions
+  step_summary:
+    enabled: true # writes markdown summary table to $GITHUB_STEP_SUMMARY
+  sarif:
+    enabled: true
+    output_file: "vibesec-results.sarif"
+

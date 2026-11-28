@@ -1,0 +1,381 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "VibeSec",
+          "version": "0.2.2",
+          "informationUri": "https://github.com/cybereiche/vibesec",
+          "rules": [
+            {
+              "id": "VIBESEC-AST-002",
+              "name": "VIBESEC_AST_002",
+              "shortDescription": {
+                "text": "Command injection risk via shell execution"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "'subprocess.Popen' invoked with shell=True facilitates command injection."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/78.html"
+            },
+            {
+              "id": "VIBESEC-AST-001",
+              "name": "VIBESEC_AST_001",
+              "shortDescription": {
+                "text": "Dynamic code execution via eval/exec/compile"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Direct invocation of 'eval' allows execution of arbitrary Python code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/95.html"
+            },
+            {
+              "id": "stripe-api-key",
+              "name": "stripe_api_key",
+              "shortDescription": {
+                "text": "Exposed Stripe Secret API Key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Hardcoded Stripe Secret API Key detected in source file."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/312.html"
+            },
+            {
+              "id": "VIBESEC-AST-003",
+              "name": "VIBESEC_AST_003",
+              "shortDescription": {
+                "text": "Insecure deserialization via pickle"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Unpickling untrusted data using 'pickle.loads' can execute arbitrary code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html"
+            },
+            {
+              "id": "aws-access-key-id",
+              "name": "aws_access_key_id",
+              "shortDescription": {
+                "text": "Exposed AWS Access Key ID"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Hardcoded AWS Access Key ID detected in source file."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/312.html"
+            },
+            {
+              "id": "high-entropy-secret",
+              "name": "high_entropy_secret",
+              "shortDescription": {
+                "text": "High-entropy secret assignment (api_key)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Potential credential or token hardcoded in source file with high Shannon entropy."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/command_injection_lab/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 22,
+                  "endLine": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2bf73e349a09add07d2e8277d27d53cbc2d9bdb6b1c6f31cd20eae65249a97d8"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/command_injection_lab/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 21,
+                  "endLine": 49
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7d5044786087ff06e1d4aa46dfdbf697ecc362e57d48b4dd3daf1d02fa7fe461"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "stripe-api-key",
+          "level": "error",
+          "message": {
+            "text": "Exposed Stripe Secret API Key"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/sec_misconfig/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1d775000513b9162d19f5cef2a9e9a704e45096dd98d9aec8181dd2d7df358cb"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/software_integrity_lab/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 20,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d39aa943aa5a67b6969ba6d5e6bc3953e7134d18282c1bf99234e99bf0f2bd5d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/a9_uckv_lab/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 19,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "399f7ddcca72964be1a127c717195abd8df9a724988ac0adbd0b5ef4676d501d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0073
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/insec_des_lab/main.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 15,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9f6de9a074f90724a804301b99fd836d751e342d1449a7caab0d988b4cfa6c1d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "aws-access-key-id",
+          "level": "error",
+          "message": {
+            "text": "Exposed AWS Access Key ID"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/sec_misconfig/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "69870493c725bd9977d48e8c4075c8ea0b6e49c4cfc80938de6ca0ea679c4d74"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0064 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0064
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (api_key)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/sensitive_data_exposure/entrypoint.sh",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "46ced0487c7918247069172f65d2924490f61754e2bed29f99a56311a950c58f"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0063 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0063
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (apiKey)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dockerized_labs/sensitive_data_exposure/templates/profile.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 219,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "30abc4d6a409b3328930918b8006718884485c4bf241cea1354854ca7c422162"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0129 < threshold 0.10 for HIGH (98.7% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0129
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

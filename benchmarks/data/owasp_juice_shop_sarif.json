@@ -1,0 +1,908 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "VibeSec",
+          "version": "0.2.2",
+          "informationUri": "https://github.com/cybereiche/vibesec",
+          "rules": [
+            {
+              "id": "rsa-private-key",
+              "name": "rsa_private_key",
+              "shortDescription": {
+                "text": "Exposed Unencrypted Private Key Block"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Hardcoded Unencrypted Private Key Block detected in source file."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/312.html"
+            },
+            {
+              "id": "high-entropy-secret",
+              "name": "high_entropy_secret",
+              "shortDescription": {
+                "text": "High-entropy secret assignment (password)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Potential credential or token hardcoded in source file with high Shannon entropy."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "rsa-private-key",
+          "level": "error",
+          "message": {
+            "text": "Exposed Unencrypted Private Key Block"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/networking.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aa7fcefedfbd3ec3f772741011ff11aae441adb739faf7f8b33b0bee86d708c9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0076
+          }
+        },
+        {
+          "ruleId": "rsa-private-key",
+          "level": "error",
+          "message": {
+            "text": "Exposed Unencrypted Private Key Block"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/insecurity.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ae06055d8f99d8a510ba0acc42dae30de57299a15ae4dcd8faeacacab496edc3"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "rsa-private-key",
+          "level": "error",
+          "message": {
+            "text": "Exposed Unencrypted Private Key Block"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/terraform/networking.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e2bd577161d10eb564669bfcd8b4e3e4f98ca250fc64116376ff574579a3b343"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0073
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b866d626c3b7d592842efb4d0e245ae42bd639c450d75213418175002f5c67b6"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9661
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2a577c50daf5e18241dbfb131a3c97685fca24ced0f72658d0fe996ab1bcd5d0"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9493
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "caa1a8a6b8d7c3b8d36e986ebdb8ae882e8f0bb18ec7c32c0f8f72f62e048b8b"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9887
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 115,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "396b2655ee8d5c6bfc9312783795818eace9948505c4faf5421ad3dfaa3fd762"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9897
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2fce3b586d46a68f518f4ab7268e387767f6e3968cfc3eb41a5957f536d85640"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9843
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 141,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "27d2aec9b866e9f411163b95996eaeb18c92c881aad11016fc03afc1614c7e89"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9878
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 150,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ebe8b22490a5e9841c415b344eb956854cfca1460accfeb168c190d93b17d4ea"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9897
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 168,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b7270201d46a7caa5e3824adfd70be867c41233b3efce039fdeed4d667951f92"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9764
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 178,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "74163818a0417a8460b8853bb93eb725138d818a82c641b430c06599f2af7fb0"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9504
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 239,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6ebe9b327a8ba5c3c5c679a3c401a3844d1067543a9b20806079e30b3a35d020"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9741
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 251,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc43cbf8c613a804051b0b24a7a7ef244c2af037202d28c743e67400dc49ab17"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.7911
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 277,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "97aff7a79e5aad23ab75bfa315279a5194b3c268c8005b4796636a6a5e24b78a"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.1146
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 286,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9dd2bf9af6a3dedeb40ef1dd0a6b5caede791313f262098bbb2eddc4cc91824f"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9881
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/users.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 296,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef964446e235ec7279c6c57651ba487610a48131690e1842d4666607e0569bae"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9893
+          }
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (private_key)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/networking.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6f01921bd47fffa68aa022782c77485e6880b030ae9dcaf35e67bf8cecb587c3"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0077 < threshold 0.10 for HIGH (99.2% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0077
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/login.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "99b846d296e98185db6eb9333a4afc4327dcfdb9fffd9a2fde4b7df7ee134d52"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0064 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0064
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/oauth/oauth.component.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "075c9ed6bd6c7bc12dfa66807b43d1f4e6df56b548b89aeec5d5686bf5a40259"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0061 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0061
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (private_key)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/terraform/networking.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4e984aed07b457f7dc4116e8e48325cb6ddcaf90dff9259568d8deaafd05a49b"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0075 < threshold 0.10 for HIGH (99.3% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0075
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6886eb3bffcba296f54be00fff283d7a8bd2445cae78f3be515ccda26005cc46"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0063 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0063
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_4.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b08e5e44b66e9ffa55014dd965b1b25fa12d431fbd4d1f823330d8ca9a353765"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0062 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0062
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_4.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0269db031d9754db42f484961d1b679fc5931e7af875c6e87a1d52f2f67f1ba6"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0064 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0064
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d53dfd0d713f951b955ecaaa7e5d508049a427c4ba9189802bd8d7a025e305f1"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0064 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0064
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "98901508f71c7a1e3360db2eb5df99ad69de8e7d84f3d2ac235fc76824fad21e"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0062 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0062
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_2.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2c43fe563b0dad053a32e6c55f56642c70d7d2fd6a03c592b187020a38849cc5"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0063 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0063
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "high-entropy-secret",
+          "level": "error",
+          "message": {
+            "text": "High-entropy secret assignment (password)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_2.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2a934ff74be77240e54027f9053af8f648c7037a3acc058dbe4d68331fd39338"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Suppressed: P(Exploitable)=0.0062 < threshold 0.10 for HIGH (99.4% FP confidence).",
+              "properties": {
+                "triage_verdict": "SUPPRESSED",
+                "triage_score": 0.0062
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

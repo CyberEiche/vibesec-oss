@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "model_name": "vibesec-triage-unixcoder-student",
+  "model_version": "1.0.0",
+  "created_at": "2026-11-15T22:57:09Z",
+  "public_key_id": "cybereiche-master-v1",
+  "public_key_hex": "ca850fae89f03f4ce41fc11970551b64439af768f9ee7c5afcedf556e45cf8e6",
+  "signature_algorithm": "Ed25519",
+  "sha256": "7c487c900c0ea666a15670bed59a7de1e19140e17fd9924551f18f8c089c56db",
+  "signature": "NYAyj4quKC1rMLuBRIdmsvQOkw3O2YW+2ch2A+DME0OKZN07sTapdF6xzR5I2bZ91ycH7pCfiMLGTQaBX3kHDg==",
+  "file_size_bytes": 23149477,
+  "file_size_mb": 22.08,
+  "size_budget_mb": 75.0,
+  "size_constraint_satisfied": true,
+  "input_signature": {
+    "input_ids": [
+      "batch_size",
+      "sequence_length"
+    ],
+    "attention_mask": [
+      "batch_size",
+      "sequence_length"
+    ]
+  },
+  "output_signature": {
+    "logits": [
+      "batch_size",
+      2
+    ]
+  },
+  "artifacts": {
+    "model": {
+      "filename": "vibesec_triage_int8.onnx",
+      "sha256": "7c487c900c0ea666a15670bed59a7de1e19140e17fd9924551f18f8c089c56db",
+      "size_bytes": 23149477,
+      "signature": "NYAyj4quKC1rMLuBRIdmsvQOkw3O2YW+2ch2A+DME0OKZN07sTapdF6xzR5I2bZ91ycH7pCfiMLGTQaBX3kHDg=="
+    },
+    "tokenizer": {
+      "filename": "tokenizer.json",
+      "sha256": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680",
+      "size_bytes": 711494,
+      "signature": "H4efNb5dOQl5CTU8PIfgbdX6enGPGBWxKx2abC+Zv642sN0QHCZJclJjqmC8pdbuNOAAy+B++xr19tcSqEe3BQ=="
+    },
+    "signature_file": {
+      "filename": "vibesec_triage_int8.onnx.sig",
+      "format": "base64"
+    }
+  },
+  "model_card": {
+    "architecture": "MiniLM-L6-BertForSequenceClassification",
+    "parameters": 22713986,
+    "num_hidden_layers": 6,
+    "hidden_size": 384,
+    "num_attention_heads": 12,
+    "quantization": "INT8 Dynamic (per-channel QInt8)",
+    "max_sequence_length": 512,
+    "training_dataset": "vibesec-counterfactual-v1",
+    "evaluation_metrics": {
+      "accuracy": 0.9917,
+      "precision": 1.0,
+      "recall": 0.9833,
+      "critical_high_recall": 0.9897,
+      "expected_calibration_error": 0.0071
+    },
+    "supported_languages": [
+      "python",
+      "typescript",
+      "javascript",
+      "go"
+    ],
+    "target_cwes": [
+      "CWE-89",
+      "CWE-78",
+      "CWE-79",
+      "CWE-22",
+      "CWE-798"
+    ],
+    "intended_use": "Local Static Analysis False-Positive Triage and Sanitization Verification",
+    "compliance": {
+      "eu_ai_act": "Articles 9-15 (Chapter III High-Risk Baseline)",
+      "gdpr": "Articles 5, 25, 32 (Zero Telemetry, RAM-only execution)",
+      "nis2": "Articles 21, 23 (Supply chain security, Ed25519 signing)",
+      "bsi_grundschutz": "APP.6, CON.2, OPS.1.1.4, SEC.1 (Strict Air-Gap)"
+    },
+    "limitations": "Max context window 512 tokens. Zero-Drop Policy prevents Critical finding suppression. Human oversight overrides via --no-triage, --strict."
+  },
+  "parity_summary": {
+    "sample_count": 240,
+    "mean_absolute_error": 0.00391,
+    "max_absolute_error": 0.59137,
+    "prediction_concordance": 0.9958,
+    "pearson_correlation": 0.99648,
+    "threshold_mismatches": 1,
+    "parity_gate_passed": true
+  }
+}

@@ -1,0 +1,70 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Output & reports
+*.sarif
+vibesec-results.sarif
+report.json
+report.pdf
+
+# IDEs & Local Agent Configs
+.vscode/
+.idea/
+*.swp
+*.swo
+.agents/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Benchmarks & temporary evaluation clones
+.benchmarks/
+*.whl
+
+
+
+# ML Training & Heavy Weight Artifacts (managed in vibesec-model-training-lab)
+*.safetensors
+*.bin
+*.pt
+*.pth
+artifacts/triage_model/model.safetensors
+artifacts/triage_model/*.safetensors
+
+# Test & coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.log

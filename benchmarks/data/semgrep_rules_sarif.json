@@ -1,0 +1,4947 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "VibeSec",
+          "version": "0.2.2",
+          "informationUri": "https://github.com/cybereiche/vibesec",
+          "rules": [
+            {
+              "id": "VIBESEC-AST-002",
+              "name": "VIBESEC_AST_002",
+              "shortDescription": {
+                "text": "Command injection risk via shell execution"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "'subprocess.check_call' invoked with shell=True facilitates command injection."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/78.html"
+            },
+            {
+              "id": "VIBESEC-AST-001",
+              "name": "VIBESEC_AST_001",
+              "shortDescription": {
+                "text": "Dynamic code execution via eval/exec/compile"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Direct invocation of 'exec' allows execution of arbitrary Python code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/95.html"
+            },
+            {
+              "id": "VIBESEC-AST-003",
+              "name": "VIBESEC_AST_003",
+              "shortDescription": {
+                "text": "Insecure deserialization via pickle"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Unpickling untrusted data using 'pickle.loads' can execute arbitrary code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html"
+            },
+            {
+              "id": "VIBESEC-AST-004",
+              "name": "VIBESEC_AST_004",
+              "shortDescription": {
+                "text": "Insecure temporary file creation via tempfile.mktemp"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "tempfile.mktemp is deprecated and vulnerable to symlink race condition attacks."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/377.html"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "distributed/security.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 19,
+                  "endLine": 71
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "57d24e6c7dc070ecfc62c1a0c2ff854d606d7fd4f6648d28981d931967c21860"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "distributed/security.fixed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "startColumn": 19,
+                  "endLine": 71
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b3d4498a76a44c5bf09f5da7eed045c9ee93ad632e06c521db11de36a3a4ffdd"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 11,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "21e48d42658c71780ac4c353c8a6679ab88e15dc40561fe93e13bc19cc9c1981"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 11,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1e6ea965207789bbb922835bb6f7d3766a1566f464108dd252dc5306e084ff01"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 4,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5de0d3bf4614cc11a7884df34768020c5ce6885e160ec64d8ffb9abeee5f361d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 4,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7b1879f3823e33ff0eb4428cc76ba21d1c31d39e5a8a7d3926c455f4264a5def"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0071
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 4,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2e7ce7c2622727a40743e65153bee2494b4eb686e9489d24e91199351f847e5c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 4,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ffd0a9a7b8d323bd90b6cbf803a0966ef261f929ed073862a360c0a358b3c77d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 4,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a9f5adda9f16e02f043153eb86a32981cf09cb0a3a34fe3e57a4e2f9a7c350ed"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 4,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a1c5dc7aa28c4b4351a7a8c9b8c3a052744ebc32183eb3e77289fecc14b758c5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 4,
+                  "endLine": 68
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c64b76e8c3f08a73cd00725c01b3efa1706d2366f890ae74418a60b764a8300b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 11,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "57f3bd070b47e835091b8305a9544da35cc2b7ed6222259c00c29e6e22b91e93"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 11,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e723404ac21fac05cf7bed25d274cda9d1bc148bce041ba9e1adb0dfd1adac0d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 11,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "990f9004db45be6d2d13f7172abd6669ff6f1187ed89f2d0b46ed39bd97abf7a"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 11,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a363fe029a6d0a746a7cccf4e16b52347b74719efac55824e1f2585e55c6e202"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 11,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b650bc11aac4b06879c46b37e51bf88711cf2064ec45104a56ff5b3de95af92e"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 4,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ccfebd0fb774ec9479b96f32477ebad0c9ed5a83c944ae7f9e1c756aa2f05824"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 4,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "61d21eda7e5089275180b021e4dfe62f3bfee07772e30756bc92b0147991358b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 4,
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2d0f9a27f40d86589f1632a60c335dfb2b3d82349329a523f4309ffe0ec9eeb0"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 57,
+                  "startColumn": 4,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ecdcef751be6abb66e0f0376cf9564f9dc8a62347342d98052f7bda3f7024edf"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 4,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4f5e5489d18d6631d773334a7f21b3e9b52e0aac18e9d1bcb6bdad3765857350"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 4,
+                  "endLine": 69
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "79287ba43bdd704a7790d998efe575eb83a5cf5ea9201cc77b2741edc171d386"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 4,
+                  "endLine": 110
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6dcfb3224d3ca3bd68a8ea5d3b6381b2a856b385a0f0b613937ece5bfa8140d6"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "startColumn": 12,
+                  "endLine": 123
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1d0eaf61d0c4e90554f1b636f38483a2141d35d07da2bc950cc6fc8ac6d0adb5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/os-system-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 130,
+                  "startColumn": 4,
+                  "endLine": 130
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4d72033a296f7bf759f18fb684a8a632b218fafbdeb41bc2d53e88e849a09999"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/subprocess-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 4,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "730dc9de5205127c9fe7048599ddb6c045b6d083152d60903285a96ef24bbf06"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.007
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 11,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b0268bd70f1647ae214f2874087ad8ce076708e530c0d7d0210d2fd6b5c127db"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 11,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0c4ad690b64c565dd5bcecda1fdcbad799f48453bc63421ec364bcee79f53d07"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 4,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "10cf464f5a51a60787b282be5dde52e2ee41f6b6b513462ba9402121b73e00ab"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 4,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0107654598cfb82008e0d4850437193cfdde4ed596c3241c27e365a9291b8fb5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 4,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2b83ee846792cdab3e1fa3fa6136c1e6de78cad24658e2b282ce73dfd8bac662"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 4,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "71b9140116186df4bd522306066f99ce004be4788c14dfb03060c105b57791ac"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.007
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 4,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "04729dde05e6e837624ec10061a320cb1231c3a42259d8258a981f372ba6641c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0069
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 4,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1161649320b7011365db999180a04c356aa5200a8604e32c59ab9217e5368093"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/injection/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 4,
+                  "endLine": 68
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "82cb017def074c47302c39e1da973e0bdd173cbc1e4a8e89a0363ec0d3acd0fd"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 2,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "201993c4dd7466e823a0ba0397464aedd407450cf1ca2b11e80b051c81bde966"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 2,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5fc1e2712c8c1afbac8b7a1bdc369d1f2f40d1f8b1b7c1eacb5cf94ac2937ce1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 2,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "668e599aba7d2d0b1a786ba7ca39ffaa093494a7cd70edee936ec3972572ffff"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 12,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8ae297754bb973d49a5347dd55ccde585ef5038bc07a912d1037ee9567c9a18d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 12,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3433dedbe70869fea978dfb5fad68d4712c8a84275185c2ed83895da9a897218"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 12,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "749e1bdd4214f0c881471e687ccd6125ee8aa9c04c0e1c05b21b69a8683cc077"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 4,
+                  "endLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b4e559839d48b220cac2aba536b44d69fde3f3ce1c4b6b700a82d4a3b68c4130"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 4,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "57efad9532f26c46e415f1ca84a44809c260d0b7f6c045bc44789c03b1e5dfc6"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 4,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9c7ea7d3012a05fa7c52aa9e27098c7c5ded3899b59f82553700feedaa4e483d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 4,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c857870f1cac5a2fd5110e89119f13b5ecffd851843d41fd93a818394d98b0cf"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 4,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "32dd5250f755ca72b2d327455edd82e3df713526a0072d8783a9bcaced31d70f"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-code-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 4,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9160d4cfa8e19b36e312db5ca45365d9a4f08416111030fbf0b5a428a0569731"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 4,
+                  "endLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a4ce5744f483146a14be3aa024a4421fa5a2297176874e4e491ccda92446f933"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.295
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 4,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bdf80eb8365454d260ab39ba38e90c027defdcaafd0100fb42f8563188f44e11"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.295
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 4,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "14ed6c41621003bfcee037ca21dd7ce0f85672027282dbf55c580f248b1b7bac"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.295
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 4,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "55c7ed4ce5d0df352290966d0a99bdf68acff91c4f65d3226f8feeb9b4047abd"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 4,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d542ea58cab86ed7d902b768f8cbb2f238eb0aeaddeaa59b9d3b88e5994c0a1b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 4,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6a1f48827f26b707dc22abceadc7a4d3ac9158c62abdbdccdbf3c3d2ec0b9fb1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 4,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "117c6b93044b2285eb993398eb6c28d0440f565a4e893d4414d0c24b7d3174b9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 4,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6761fb5c2999eeb823fcf5e4631a77530db02cdc13b5c7f9ca9b5f1c106b2632"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-subprocess-use.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 4,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "97bfdb43b59fc39e98ae32411c5a390d74218d692a80302cc7dcf9594d3e7235"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a821487a0be6f01efaa60648d43a010b0e770fea1d7fed7503b0e427737e516d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "656f972b7edc1d79055cf5e1455e2a2b26a7dacc870ad89a803af2df0a7e0148"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5d29c0d5b9f0dd4fe4b82597e9a6a81895af43e4ade1d5ea6dbf789dde02b6e6"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "20ed8c55983e45e87fd243bcf62e09de74e7501ab70451b35a649122985ea6f9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 4,
+                  "endLine": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "39e649c179188638b886a4a62f197a7956d79a4b6ecc37c47ee5a2699f38c531"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 4,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ed553d27088dca44ba7fd53adcf85409e98ed9e218d7b130b91fd8f16e50639b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 4,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "543e3631495c77786629b3d18dcd2f1fc98cdb24ec1557e3abe8ab8900386ad8"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 4,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "23fe46cc880c8c709b55f6ce2ac39b574e3b192f455dace17294d6b99a40d9e4"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 4,
+                  "endLine": 65
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1541e8a6e3932f49e2c228e570a07319bf13243e9426fa9c7e7c0142c37e77c7"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 4,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0318df44dcc3a9454273f91ead4e27c5d8a003e451efafd050f641450f157762"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 4,
+                  "endLine": 179
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9b149e47ffebb5c3b8d900098f76dacac5945450d8799a326c318f9c999937c7"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/dangerous-system-call.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 4,
+                  "endLine": 181
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e495159679bb849236d64e1f262937a45175dab126607e4277e231b554ff18f6"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/exec-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ab73f095f25b82bc8d13d3a57a040fd8338f1b5a59a065798faaf0503d107d68"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/exec-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2de0fbeabd36e6f3419cd47eeeebe420905ea37a7e75ceb8f142dff783afcc76"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/exec-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 1,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f99838c37daebbf1c48024dfbee3a68488637f9e32fdcf23540b9ec22b57b22c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/exec-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 4,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b7f677c3632ed64717189a13717a00c3e8167ac54a19085101cef7a3c2b41a1c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4f5cd687119aad8bc60656910ca2c9a588fc468f17052982f6f0e7fcc77206de"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1667429bf3abdc9a7abb550c4adced8aa5a72dc9cab7049798e4c35690f5c54c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e7e1f97e74c0aca3d7244020e5b8ba4a96a15a7bc8545937144f22c5af153b52"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c71bcc57890fbf8d448a50ebf604396dd96ff5256874bf3806e03c1f62a1ba11"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-list-passed-as-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a2b80a0a4a12bb6b699bd9cadd0bb4bff9a0a2d33c5509279d5abd3e44cbe14d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-list-passed-as-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 1,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2cfd55f83aa008c9ceb9accfc0dc8c9dbd45710a89207b5d4ee0108b82ffc713"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-shell-true.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 1,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d8758c161b08b351d0c328932c5f8178b22873174a7a575076343e636c1691ea"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-shell-true.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 1,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2340c3a0e62dd10feb4f3ad498e6d3dc4977a04577954905a27cc293381669ed"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-shell-true.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 1,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c49d03d6b1cd85a0df34a20acdfc2c040e0a3d2b6dfc60b2ac421dee5dc68146"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-shell-true.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 1,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "483be25c508e54cc6d17160c7348c1865ee95a54e1723121e99a209e394f0995"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/subprocess-shell-true.fixed.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 1,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3fc7f65df5babbb9515068bb785f6c286b09a21130c3a09e59429f480d0cd6d2"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 4,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5130ea332ee8c0454431780d9d67885944c4c52f7ad006f6a9ac99aab4373708"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 4,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "db2f2dbf434ba534535213807bb68eb5a54eda95c3f4a170cdf0e2b81de954f9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 4,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0aa5187e9053adf26e079a0959f3d66195d2827c40eb6d951c0d23414449a2ea"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 4,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cac520e4b17ec4ef0968347d86010877015043a4366b61ff7d7eb99552437328"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/eval-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2577a3b066078827bf2e525bc3b3e52ffe8080337acd365166c8045f39739cc7"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/eval-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "15fd435f982a2c763b16e8fd1fe68132a35babb203210c88344fd92b6056eaf5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/eval-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 1,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6ac3050ed903b20b7660d46b039285c8badc18565de25cda4c6d623861a86452"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/eval-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 1,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c781ef665a63686e54cb09f2015d0a2ddabebc821d258927b6da259027f9aa91"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/eval-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 4,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3bfab6cae33df04066b2b8bcdd594e8ef1947db1a70ea424d4deea18fdc208c9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/system-wildcard-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 1,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ccd6a0b0a4eb75aa343b1fcca4790f10ba7d63e8de3bf005fac29b4367b4047c"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/system-wildcard-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 1,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f239c3ee04c4ea0818f2792c8a23bf58cf3dbfa070b5edeef651749b35545636"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/system-wildcard-detected.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 1,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d3eedf5613522731e8695b26429c312e91fa70eaa3980d83607cadbc7c54cbf4"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "af6062b5726cb7862276b7ca3ca9cd5b86e662fe024e74de6c7fdcc9f0e1efe0"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ad2ca58bad14f88671c8e3621d3e87e5e96495fd6c70a125c63f41c78c8b398"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d7708fb790eb78aae0b36522790debab05b5a50a134c1d80778fe7fa04501712"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 1,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8d32de51fb11813d2f51b933c618872e9522fef2ac9a93022369b03e485fc2bf"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 4,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bab7b80e9a2b8e0993874a5e24612c9ff0a234c15278b2fc6389efcb070d5a19"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 4,
+                  "endLine": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "955808f0cdd338d3e42757c2163d55c96a8fdac228230b19e6071cc19c243ecd"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 4,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "94ea7cbd4c34f8ed2993871bef06cf818274b13930debc2b24265bac261c2d2b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 4,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ae703ec0aaf3e58f21500fe3be8d573997e8dc5c0e2fc717e1cd451d1a7271b4"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 4,
+                  "endLine": 44
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8d14a2f1503ad3bf535f0ce52e07936ae3da1d17f84423e1e245d058cfc97644"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 4,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c93730b6699a8d7c99417c2ccceaf0d79f538a852aaaa02688a9bc03c23bde86"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 4,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3ed02ad1d4b93617c382fa137a433710bfd5796988f83652e2b8bb50707ca1ab"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 4,
+                  "endLine": 64
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a9da4304de1f5a4c8d95b193d7a4fbf2be193ee6132eca51169a49d10648d70b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 4,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "349f1d3c443c181c81b19620030e1e2b211b9e49fe933fc8f8cd22add6a02bf2"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 4,
+                  "endLine": 83
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "62d0a07ef03cd4549282918b221225e4689c81815733695c9e416a3afda9d6e7"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 8,
+                  "endLine": 109
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "07bc69ba4e8b35f6850f9688c1fdc5fbc48563c296fac8ff0e059502c56a1a2f"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 8,
+                  "endLine": 111
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "84b84c2b2d0fbb510677c5a550f20d081bc1a2814c0ac433f0caabce2d544d50"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 8,
+                  "endLine": 116
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9f86085ae5140fccd7afab22806e80accd1fad56b3cb8c5380faf7e1df1b40b3"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 118,
+                  "startColumn": 8,
+                  "endLine": 118
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c08e7e3803a9bdd3de29846fecece0b364470cadf3a6fe4263b7e4c9f034f94"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "startColumn": 4,
+                  "endLine": 142
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc3523a452d4581f2e5ea32c87d3c4da06fefdd7f167fb5b9cd786bb29612ce2"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 4,
+                  "endLine": 144
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ccb6379fb1ebe06171a2df884973012fb971aa63860ae48ea9986e5dcec20f30"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-system-call-tainted-env-args.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 156,
+                  "startColumn": 15,
+                  "endLine": 156
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9b407de25ccb65aa4e31d7656581ece11976c14f178680f2e6eadbec99a0826f"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 1,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e55bc58122e1d16feca276c3ead6d5b0ed5ad332a3843702eb48339b1cb25126"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 1,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "18ac2bb2284ac52a924cde3b057a5b64d2b3ffd998ea28cb1ff61ea65171f21a"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 1,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b98c21d4fc6e895fbc7bc54b2f2db817ffd2efa73d8db3d22170ea48eb7d0e0"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0067
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/audit/dangerous-subprocess-use-audit.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 1,
+                  "endLine": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f652b5d0102047c3ff5a534d9e6526e70bcc1d2286dd5c91c9c3bf70f3371a44"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0068
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 4,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6ff84de6d51633edad5d008088588ead487410b16badd71f5522c0e99858e652"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 4,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "77ecc6efdcc21e9357b4390cf885bd035c2abe69404ba56f5ed7efaaf3139891"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 4,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1da3f1e5f9476604277c71390b1083b8e8e38cc71847a8edadc11daa0cba54af"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 4,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2be4918bd28044c27ec5436d775af3e3255cd3dd8d8b1ba088f0f7dc5aa2bf8f"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 4,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "36e8ef7b3040296994e4317a731ad7d0e35723e5d47c11ea986ae84bfa6eb4b5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 4,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6782e660c2b829718ea54c9338fd11a2bfb20ed8a4d277b20c567987ecdbc828"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 4,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0e3d47e6aed28234f72358b804173f1fb6c6d3d9065bae627ad1e04b2550acfe"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 4,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1f55f84e36b159440869aa8f375e7afb90842a4677eca1584a51b549bb1fe268"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 4,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3be81d0756fd653ba1b23ca3999111cedfeae33e1e2d64feb80c32279686ff6d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 4,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "58b030e03f87acac3936624f4ea56079035e130980391911c1604095fd03d2c5"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 4,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b94dda93f94ca42bfa44d0c333038c38e21c84fd5fcc9c23586a3376f5215b2b"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 4,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb76d41f4bcb3d9116c7827d50d44b4f02123b24c02f437b721e85a7f5b04916"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 4,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "258a3856b431ddceac30bf547efa2e5fcf8ac28b3fe8ae419efd366b428721c1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 4,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c185ba0aca017c7f79c7a448ae61e9c243cea7a355469622fe94655820e03f22"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0065
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 4,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a5e49a38f26369fbb45c6b36c289f4a578b84cb828cdd8ce66cb22cc876da670"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-eval-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 4,
+                  "endLine": 66
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1302fb60760776f014aea51ff76dc848a3540943462641d5ba93aa19a2926d33"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 4,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "73fe90c41857bffbdf040de66cea868144ad649a105c7da643d2614f390a0fd1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 4,
+                  "endLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "877d41ce25074452299f19dc24f11c59575b6e8f8765fcd53f4c444eebfeeb3f"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 4,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0111c172ca34e64da637c78eb65da0db5f8d9489d427e1247fd034f0c7f6b6d1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 4,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b438e1bf1333b57ee8290adbe15826d739e6e07c1677d62254037ee337270c63"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0063
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 4,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6c30acf7bf687da67667ba127ab4d34020b928724a13e62436956d6293f3934"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 4,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1cee94395334e8a19ba6b866c8578cf2e7dd2de3a6feaeea93927dc70bda9ff1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 12,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a6e532a6dfdca6d4b163dc36dc714da910a16fae494a1fd5c7b0da77f94872e1"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/code/user-exec-format-string.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 16,
+                  "endLine": 70
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "17b7bf52c4445fd6c08e1feef0de04722f1cdbb57383b76052890d6d8624add7"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.006
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/command/command-injection-os-system.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 4,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aa35f2dec0a0fc4bc0bb49be9d15e4a6458bc74241257fdb9222ade2e73c3f7d"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/command/command-injection-os-system.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 4,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7bc7c3a229c212bb38b86d0b277dfe55fa5e54e62c940fb1bf1d8eb22bdc17b4"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/command/command-injection-os-system.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 4,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0a78703702acdf075f1acadb5236071aad4549d9d4859af761b64eabe9f5e0df"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/command/command-injection-os-system.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 4,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a379fab4018d25d2b8296675014c0950db8ecda7c090e9fbdefff901b635267"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-002",
+          "level": "error",
+          "message": {
+            "text": "Command injection risk via shell execution"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/injection/command/subprocess-injection.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 4,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "37e5aa35bc435ffccdc42536a7dc83e7455f450f0b2412c4a0c46a608868a0f3"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0071
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 39,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5e2d1412f868a4f4bc958aa20e01d2c1f5bbaf33feca2739b5656e0a4a4b4454"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "flask/security/insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 16,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bd449946737d4406c1a88b3b5a37426100d20e0cebcbf97fb75e392bc21f2559"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-pickle-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 2,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "192bf4e93b93093c042d269766c8edd9daa639a9edd02946934ec31d0e2c2a65"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "aws-lambda/security/tainted-pickle-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 2,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2907c0c73099fb6945be4efb6123b2ad60c2f4f913150c53d1783cafee20fed3"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/avoid-pyyaml-load.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 4,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d31b2462af3a537674c1880568cfd6b36c258e7b1f09efa641d9ad50869b5fb6"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/avoid-pyyaml-load.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 4,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "20ed5d750e7e054c59ed1197d42c8d31cd90ea5c4bebf8acf207fa3bf24c9afc"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/avoid-pyyaml-load.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 4,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1817cd3f9fd9ca6c7ca7c9903fecb5171ab7ab3b377236aa3f225d95752af6e2"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/avoid-pyyaml-load.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 11,
+                  "endLine": 53
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cf560000abb6afda0c915fa096c471a62f58168e89e8e6640556b8f7b439437e"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/avoid-pyyaml-load.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "startColumn": 4,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3bf795394269342d0cbb26631d631010288380af3641c77e64a2d65c85eda09e"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/pickle.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 4,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7eeae05c4a1fd3888a6865efb58ffd977389062ad094a3e470e55c9981d415ef"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/security/deserialization/pickle.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 4,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "36287686bcc756d6ae539dc5fce6fec2210f3825783656c7964f4823182896ad"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0061
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 35,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3356fccb994d9f9424250f45249eec40406a680f68e2a6667c9fdeac414777e0"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 35,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "26fef9192503b18e142269e7da0d8d7dd69d52e56a295f573e37e39f08a2e101"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 35,
+                  "endLine": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e60ccf1d7aa5868d8a0f8cb94d11123f1035f45c566b2fa4f6d088e54bb37fec"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 35,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e8e23884919d4f61cc9a7390449571c2bda9d948b26ed50c8ccb8c1d3169fab8"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0072
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure deserialization via pickle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 35,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "331f8cba6b263ee7a6918226bd0abd06394b56f2840a7faea704fed1094c15db"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0066
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-003",
+          "level": "error",
+          "message": {
+            "text": "Insecure YAML deserialization via unsafe yaml.load"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "django/security/audit/avoid-insecure-deserialization.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 82,
+                  "startColumn": 35,
+                  "endLine": 82
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "17b799212b0b2a3e2a71b5a13ba2abf191b3f4ab416c611b9f09934d179560d9"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0062
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-004",
+          "level": "warning",
+          "message": {
+            "text": "Insecure temporary file creation via tempfile.mktemp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/correctness/tempfile/mktemp.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aad83859dd45ebeb54c1c69af96f82b3be2f8d6813f369fa7ca7483d92ca5efd"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9898
+          }
+        },
+        {
+          "ruleId": "VIBESEC-AST-004",
+          "level": "warning",
+          "message": {
+            "text": "Insecure temporary file creation via tempfile.mktemp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lang/correctness/tempfile/mktemp.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 4,
+                  "endLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2be0c7591724d13f74f60033a5e2616462b5771e1331e5938449f0b8a85d9eda"
+          },
+          "properties": {
+            "triage_verdict": "CONFIRMED",
+            "triage_score": 0.9898
+          }
+        }
+      ]
+    }
+  ]
+}

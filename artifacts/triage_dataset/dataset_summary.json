@@ -1,0 +1,82 @@
+{
+  "total": {
+    "count": 1200,
+    "labels": {
+      "benign_fp_0": 600,
+      "exploitable_tp_1": 600
+    },
+    "cwe_distribution": {
+      "CWE-78": 240,
+      "CWE-798": 240,
+      "CWE-89": 240,
+      "CWE-22": 240,
+      "CWE-79": 240
+    },
+    "severity_distribution": {
+      "HIGH": 540,
+      "CRITICAL": 382,
+      "MEDIUM": 278
+    },
+    "scenario_family_count": 50
+  },
+  "train": {
+    "count": 960,
+    "labels": {
+      "benign_fp_0": 480,
+      "exploitable_tp_1": 480
+    },
+    "cwe_distribution": {
+      "CWE-78": 192,
+      "CWE-798": 192,
+      "CWE-89": 192,
+      "CWE-22": 192,
+      "CWE-79": 192
+    },
+    "severity_distribution": {
+      "HIGH": 406,
+      "CRITICAL": 322,
+      "MEDIUM": 232
+    },
+    "scenario_family_count": 40
+  },
+  "eval": {
+    "count": 240,
+    "labels": {
+      "benign_fp_0": 120,
+      "exploitable_tp_1": 120
+    },
+    "cwe_distribution": {
+      "CWE-89": 48,
+      "CWE-798": 48,
+      "CWE-78": 48,
+      "CWE-22": 48,
+      "CWE-79": 48
+    },
+    "severity_distribution": {
+      "HIGH": 134,
+      "CRITICAL": 60,
+      "MEDIUM": 46
+    },
+    "scenario_family_count": 10
+  },
+  "leakage_audit": {
+    "unique_snippets_total": 1200,
+    "train_eval_overlapping_snippets": 0,
+    "leakage_percentage": 0.0,
+    "is_zero_leakage_guaranteed": true
+  },
+  "parameters": {
+    "total_samples": 1200,
+    "train_samples": 960,
+    "eval_samples": 240,
+    "train_ratio": 0.8,
+    "seed": 42
+  },
+  "target_cwes": [
+    "CWE-89",
+    "CWE-78",
+    "CWE-79",
+    "CWE-22",
+    "CWE-798"
+  ]
+}

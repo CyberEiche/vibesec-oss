@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "VibeSec",
+          "version": "0.2.2",
+          "informationUri": "https://github.com/cybereiche/vibesec",
+          "rules": [
+            {
+              "id": "VIBESEC-AST-001",
+              "name": "VIBESEC_AST_001",
+              "shortDescription": {
+                "text": "Dynamic code execution via eval/exec/compile"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Direct invocation of 'eval' allows execution of arbitrary Python code."
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/95.html"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VIBESEC-AST-001",
+          "level": "error",
+          "message": {
+            "text": "Dynamic code execution via eval/exec/compile"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "llmgoat/challenges/a03_goat_calc.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 25,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b91f22c58daa26ca77c92224d0001844a31fae62193c770d7288dca783a66e34"
+          },
+          "properties": {
+            "triage_verdict": "REVIEW",
+            "triage_score": 0.0064
+          }
+        }
+      ]
+    }
+  ]
+}

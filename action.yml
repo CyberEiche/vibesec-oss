@@ -1,0 +1,81 @@
+name: 'VibeSec Security & AI Guardrails'
+description: 'Autonomous AI security, SAST, secrets, and polyglot supply chain vulnerability audit'
+author: 'Cybereiche'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Path or directory to scan'
+    required: false
+    default: '.'
+  severity:
+    description: 'Minimum severity threshold to trigger failure (LOW | MEDIUM | HIGH | CRITICAL)'
+    required: false
+    default: 'HIGH'
+  fail_on_findings:
+    description: 'Fail the action if findings meet or exceed severity threshold'
+    required: false
+    default: 'true'
+  sarif_output:
+    description: 'File path to write OASIS SARIF v2.1.0 output'
+    required: false
+    default: 'vibesec-results.sarif'
+  config_file:
+    description: 'Path to custom .vibesec.yaml configuration'
+    required: false
+    default: ''
+  args:
+    description: 'Additional arguments to pass to vibesec CLI'
+    required: false
+    default: ''
+
+outputs:
+  sarif_path:
+    description: 'Path to generated SARIF file'
+    value: ${{ inputs.sarif_output }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install VibeSec and Dependencies
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install semgrep
+        if [ -f "${{ github.action_path }}/pyproject.toml" ]; then
+          pip install "${{ github.action_path }}"
+        else
+          pip install cybereiche-vibesec
+        fi
+
+    - name: Execute VibeSec Security Audit
+      id: run-vibesec
+      shell: bash
+      run: |
+        CMD_ARGS="--severity ${{ inputs.severity }}"
+        if [ -n "${{ inputs.sarif_output }}" ]; then
+          CMD_ARGS="$CMD_ARGS --sarif ${{ inputs.sarif_output }}"
+        fi
+        if [ -n "${{ inputs.config_file }}" ]; then
+          CMD_ARGS="$CMD_ARGS --config ${{ inputs.config_file }}"
+        fi
+        if [ -n "${{ inputs.args }}" ]; then
+          CMD_ARGS="$CMD_ARGS ${{ inputs.args }}"
+        fi
+
+        echo "Running: vibesec scan \"${{ inputs.path }}\" $CMD_ARGS"
+        SCAN_EXIT=0
+        vibesec scan "${{ inputs.path }}" $CMD_ARGS || SCAN_EXIT=$?
+
+        if [ "${{ inputs.fail_on_findings }}" = "true" ] && [ "$SCAN_EXIT" -ne 0 ]; then
+          echo "VibeSec detected security findings meeting or exceeding threshold ${{ inputs.severity }}."
+          exit $SCAN_EXIT
+        fi
+
